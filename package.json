@@ -1,17 +1,35 @@
 {
   "name": "loriel-next-waf",
-  "version": "1.0.0",
-  "description": "Zero-dependency in-memory rate limiter and Micro-WAF for Next.js Server Actions",
+  "version": "1.1.0",
+  "description": "Zero-dependency in-memory rate limiter (micro-WAF) for Next.js Server Actions and Route Handlers",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm run build"
   },
-  "keywords": ["nextjs", "waf", "rate-limit", "security", "server-actions"],
+  "keywords": [
+    "nextjs",
+    "waf",
+    "rate-limit",
+    "security",
+    "server-actions"
+  ],
   "author": "Bora Dogan",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LorieL06/loriel-micro-waf.git"
   }
 }
