@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [loriel.js, main]
   pull_request:
 
 permissions:
