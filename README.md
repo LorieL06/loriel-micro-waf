@@ -24,8 +24,8 @@ It slows down brute-force logins and form spam without needing Redis.
 git clone https://github.com/LorieL06/loriel-micro-waf.git
 cd loriel-micro-waf
 npm ci
-npm run build   # outputs dist/
-npm test        # builds and runs the tests
+npm run build
+npm test
 ```
 
 ## Usage
@@ -39,7 +39,6 @@ import { enforceRateLimit } from 'loriel-next-waf';
 export async function submitForm() {
     const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
 
-    // Block if more than 5 requests in 60 seconds
     if (!enforceRateLimit(ip, { limit: 5, windowMs: 60_000 })) {
         throw new Error('Too many requests. Please wait.');
     }
